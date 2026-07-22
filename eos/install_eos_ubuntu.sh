@@ -195,7 +195,7 @@ systemctl restart autofs
 
 # Install Kerberos utils to access EOS
 echo "[Installer] Installing kerberos utils"
-apt install -y krb5-user
+apt install -y krb5-user kstart
 
 echo "[Installer] Finished configuring eos. Ensure an active kerberos token is present by running:"
 echo "[Installer] kinit yourusername@CERN.CH"
