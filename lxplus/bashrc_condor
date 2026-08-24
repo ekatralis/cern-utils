@@ -1,0 +1,30 @@
+condor_total_q(){
+condor_q -global $USER | awk '
+/^-- Schedd:/ {
+    if (block && keep) printf "%s", block
+    block = $0 ORS
+    keep = 0
+    next
+}
+{
+    block = block $0 ORS
+}
+/^Total for query:/ {
+    if ($4 != 0) keep = 1
+}
+END {
+    if (block && keep) printf "%s", block
+}
+'
+}
+
+condor_showgpus(){
+condor_status -const 'PartitionableSlot =?= True && TotalGPUs > 0' -af Machine TotalGPUs GPUs_GlobalMemoryMb GPUs GPUs_Capability GPUs_DriverVersion GPUs_DeviceName | sort -k2 | uniq -c -f1 | column -t
+}
+
+condor_claimedslots(){
+TARGET_MACHINE="$1"
+
+condor_status -constraint 'Machine == "'"$1"'" && State == "Claimed"' -format "%s " Name   -format "%s\n" RemoteOwner
+}
+
