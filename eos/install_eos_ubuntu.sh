@@ -63,7 +63,7 @@ check_distro() {
     echo "[Installer] Checking repository support for Ubuntu: ${codename}"
 
     if ! curl -fsSL \
-        https://storage-ci.web.cern.ch/storage-ci/debian/eos/diopside/conf/distributions \
+        https://storage-ci.web.cern.ch/storage-ci/ubuntu/eos/diopside/conf/distributions \
         | grep -qw "$codename"; then
         echo "EOS repository does not support Ubuntu codename: ${codename}"
         return 1
@@ -123,7 +123,7 @@ curl -sL http://storage-ci.web.cern.ch/storage-ci/storageci.key | sudo gpg --dea
 curl -sL https://xrootd.web.cern.ch/repo/RPM-GPG-KEY.txt -o /etc/apt/trusted.gpg.d/xrootd.asc
 
 # Create the APT repository configuration for EOS
-echo "deb [arch=$(dpkg --print-architecture)] http://storage-ci.web.cern.ch/storage-ci/debian/eos/diopside $(lsb_release -cs) $(lsb_release -cs)/tag $(lsb_release -cs)/commit" | tee /etc/apt/sources.list.d/eos-client.list > /dev/null
+echo "deb [arch=$(dpkg --print-architecture)] http://storage-ci.web.cern.ch/storage-ci/ubuntu/eos/diopside $(lsb_release -cs) $(lsb_release -cs)/tag $(lsb_release -cs)/commit" | tee /etc/apt/sources.list.d/eos-client.list > /dev/null
 # Same for xrootd
 echo "deb [arch=$(dpkg --print-architecture)] https://xrootd.web.cern.ch/ubuntu $(lsb_release -cs) stable" > /etc/apt/sources.list.d/xrootd.list
 
